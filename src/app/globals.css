@@ -1,0 +1,279 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+@import "shadcn/tailwind.css";
+
+@custom-variant dark (&:is(.dark *));
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-surface: var(--surface);
+  --color-surface-2: var(--surface-2);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-hover: var(--primary-hover);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --color-chart-1: var(--primary);
+  --color-chart-2: var(--foreground);
+  --color-chart-3: var(--muted-foreground);
+  --color-chart-4: var(--surface-2);
+  --color-chart-5: var(--border);
+
+  --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+  --font-mono: var(--font-geist-mono), ui-monospace, monospace;
+  --font-heading: var(--font-heading-family), var(--font-inter), sans-serif;
+  --font-arabic: var(--font-cairo), var(--font-inter), sans-serif;
+
+  --radius-sm: calc(var(--radius) * 0.5);
+  --radius-md: calc(var(--radius) * 0.75);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) * 1.25);
+  --radius-2xl: calc(var(--radius) * 1.5);
+}
+
+:root,
+.dark {
+  --background: #090b0a;
+  --foreground: #f5f7f5;
+  --surface: #121613;
+  --surface-2: #1b211d;
+  --card: #121613;
+  --card-foreground: #f5f7f5;
+  --popover: #121613;
+  --popover-foreground: #f5f7f5;
+  --primary: #a3e635;
+  --primary-hover: #84cc16;
+  --primary-foreground: #090b0a;
+  --secondary: #1b211d;
+  --secondary-foreground: #f5f7f5;
+  --muted: #1b211d;
+  --muted-foreground: #a1aaa3;
+  --accent: #1b211d;
+  --accent-foreground: #f5f7f5;
+  --destructive: #ef4444;
+  --destructive-foreground: #ffffff;
+  --border: #29332c;
+  --input: #29332c;
+  --ring: #a3e635;
+  --radius: 0.5rem;
+  color-scheme: dark;
+}
+
+.light {
+  --background: #f7f8f6;
+  --foreground: #0b0e0c;
+  --surface: #ffffff;
+  --surface-2: #eff2ed;
+  --card: #ffffff;
+  --card-foreground: #0b0e0c;
+  --popover: #ffffff;
+  --popover-foreground: #0b0e0c;
+  --primary: #a3e635;
+  --primary-hover: #84cc16;
+  --primary-foreground: #090b0a;
+  --secondary: #eff2ed;
+  --secondary-foreground: #0b0e0c;
+  --muted: #eff2ed;
+  --muted-foreground: #5b655c;
+  --accent: #eff2ed;
+  --accent-foreground: #0b0e0c;
+  --destructive: #ef4444;
+  --destructive-foreground: #ffffff;
+  --border: #d9e0d8;
+  --input: #d9e0d8;
+  --ring: #65a30d;
+  color-scheme: light;
+}
+
+@layer base {
+  * {
+    border-color: var(--border);
+  }
+
+  html {
+    font-family: var(--font-sans);
+    scroll-behavior: smooth;
+    -webkit-text-size-adjust: 100%;
+  }
+
+  html[lang="ar"] {
+    font-family: var(--font-arabic);
+  }
+
+  body {
+    background-color: var(--background);
+    color: var(--foreground);
+    min-height: 100dvh;
+    overflow-x: hidden;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  ::selection {
+    background: var(--primary);
+    color: var(--primary-foreground);
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--ring);
+    outline-offset: 2px;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4 {
+    font-family: var(--font-heading);
+    letter-spacing: -0.035em;
+  }
+
+  html[lang="ar"] h1,
+  html[lang="ar"] h2,
+  html[lang="ar"] h3,
+  html[lang="ar"] h4 {
+    font-family: var(--font-arabic);
+    letter-spacing: 0;
+  }
+
+  input,
+  textarea,
+  select,
+  button {
+    font: inherit;
+  }
+
+  /* Thin, understated scrollbar */
+  ::-webkit-scrollbar {
+    width: 9px;
+    height: 9px;
+  }
+  ::-webkit-scrollbar-track {
+    background: var(--background);
+  }
+  ::-webkit-scrollbar-thumb {
+    background: var(--border);
+    border-radius: 99px;
+  }
+  ::-webkit-scrollbar-thumb:hover {
+    background: var(--muted-foreground);
+  }
+}
+
+@layer utilities {
+  .container-shell {
+    width: 100%;
+    max-width: 1400px;
+    margin-inline: auto;
+    padding-inline: clamp(1rem, 4vw, 3rem);
+  }
+
+  .eyebrow {
+    font-size: 0.6875rem;
+    font-weight: 700;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--primary);
+  }
+
+  .section-pad {
+    padding-block: clamp(3.5rem, 8vw, 7.5rem);
+  }
+
+  .text-balance {
+    text-wrap: balance;
+  }
+
+  .text-pretty {
+    text-wrap: pretty;
+  }
+
+  .no-scrollbar::-webkit-scrollbar {
+    display: none;
+  }
+  .no-scrollbar {
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+  }
+
+  .grid-lines {
+    background-image:
+      linear-gradient(to right, color-mix(in srgb, var(--border) 55%, transparent) 1px, transparent 1px),
+      linear-gradient(to bottom, color-mix(in srgb, var(--border) 55%, transparent) 1px, transparent 1px);
+    background-size: 56px 56px;
+  }
+
+  .lime-glow {
+    background: radial-gradient(circle, color-mix(in srgb, var(--primary) 22%, transparent) 0%, transparent 68%);
+  }
+
+  .surface-gradient {
+    background: linear-gradient(150deg, var(--surface-2) 0%, var(--surface) 60%);
+  }
+
+  .skeleton-shimmer {
+    background: linear-gradient(
+      100deg,
+      var(--surface-2) 20%,
+      color-mix(in srgb, var(--foreground) 8%, var(--surface-2)) 40%,
+      var(--surface-2) 60%
+    );
+    background-size: 200% 100%;
+    animation: shimmer 1.6s infinite linear;
+  }
+
+  .mask-fade-b {
+    mask-image: linear-gradient(to bottom, black 55%, transparent 100%);
+  }
+}
+
+@keyframes shimmer {
+  to {
+    background-position-x: -200%;
+  }
+}
+
+@keyframes marquee {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+html[dir="rtl"] .animate-marquee {
+  animation-name: marquee-rtl;
+}
+
+@keyframes marquee-rtl {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(50%);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
