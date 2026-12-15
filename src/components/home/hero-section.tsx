@@ -41,7 +41,7 @@ export function HeroSection() {
         />
         <div className="absolute inset-0 bg-gradient-to-r from-background via-background/92 to-background/20" />
         <div className="absolute inset-0 bg-gradient-to-t from-background via-transparent to-background/30" />
-        <div className="absolute -start-40 -top-52 size-[680px] lime-glow blur-3xl" />
+        <div className="animate-glow absolute -start-40 -top-52 size-[680px] lime-glow blur-3xl" />
         <div className="grid-lines absolute inset-0 opacity-[0.22] mask-fade-b" />
       </div>
 

@@ -1,36 +1,76 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# MDI Informatique — Frontend Showcase
 
-## Getting Started
+A production-quality, frontend-only e-commerce showcase for **MDI Informatique**, an Algerian computer hardware and gaming store based in Alger Centre.
 
-First, run the development server:
+> **Demonstration notice:** This is a business-proposal / portfolio demo. All prices, discounts, availability statuses, catalog items, form submissions and checkout steps are fictional. No orders, payments, accounts or messages are processed. No backend, database, external API or payment gateway is used.
+
+## Stack
+
+- Next.js 16 (App Router, Server Components by default) + TypeScript
+- Tailwind CSS 4 + shadcn-style UI primitives built on Base UI (no Radix dependencies)
+- Framer Motion for entrance, stagger, drawer and page transitions
+- Zustand with `localStorage` persistence for cart, wishlist and theme
+- React Hook Form + Zod for newsletter, contact and checkout previews
+- React Icons + Lucide icons
+- Local product photography in `public/images` (no external image dependency)
+
+## Getting started
 
 ```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+pnpm install
+pnpm dev       # http://localhost:3000
+pnpm build     # production build
+pnpm start
+pnpm lint
+pnpm exec tsc --noEmit
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+The scripts use `--webpack` because Next.js 16 defaults to Turbopack, which has no native bindings on Android/arm64. Webpack works on every platform.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## Routes
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+| Route | Purpose |
+| --- | --- |
+| `/` | Homepage: hero, categories, featured products, gaming showcase, why MDI, promotion, newsletter |
+| `/shop` | Full catalog with filters, sorting, grid/list views and load more |
+| `/categories` | Category index |
+| `/categories/[slug]` | Category landing page with filtered products |
+| `/product/[slug]` | Product detail with gallery, specs and related products |
+| `/cart` | Cart with quantities, removal and estimated totals |
+| `/checkout` | Clearly labelled interactive checkout **preview** |
+| `/wishlist` | Locally persisted favorites |
+| `/contact` | Business details, map placeholder and demo contact form |
+| `/about` | Brand story and store information |
 
-## Learn More
+## Architecture
 
-To learn more about Next.js, take a look at the following resources:
+```
+src/
+  app/                 routes, global layout, loading, 404, page transitions
+  components/
+    ui/                Base UI-based primitives (button, badge, input, dialog, skeleton)
+    layout/            announcement bar, header, mobile nav, footer, overlays
+    shared/            logo, section heading, price, breadcrumbs, reveal animations
+    home/              homepage sections
+  features/
+    products/          product card, grid, gallery, actions, quick view
+    cart/              cart store, drawer, cart page view
+    search/            live search dialog
+    wishlist/          wishlist store and view
+    shop/              filter/sort/view browser
+    checkout/          demo checkout flow
+    contact/           demo contact form
+    newsletter/        demo newsletter form
+  data/                centralized demo catalog and editorial imagery
+  i18n/                French/Arabic dictionaries
+  lib/                 formatting, navigation, localization, i18n helpers
+  store/               Zustand stores
+  types/               shared TypeScript types
+```
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+## Notes for the store owner
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+- Brand identity uses the original MDI palette: black, white and lime green. Replace the typographic wordmark in `src/components/shared/brand-logo.tsx` with the official logo asset when available.
+- Contact details come from the business card: 45 Rue Asselah Hocine, Alger Centre (en face l'APN); 020 11 16 12 / 0561 88 86 24; azerlab2011@live.fr.
+- Social links in the footer are placeholders pointing to platform homepages; replace them with the store's official profiles.
+- To connect a real backend later, replace the demo catalog in `src/data/catalog.ts` and the demo form handlers with API calls.

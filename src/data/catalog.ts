@@ -576,7 +576,7 @@ export const products: Product[] = [
     oldPrice: 20900,
     image: img("ram"),
     images: [img("ram"), img("pc-interior"), img("pc-interior-blue")],
-    summary: "KitDual Channel 2×16 Go avec profil EXPO.",
+    summary: "Kit Dual Channel 2×16 Go avec profil EXPO.",
     summaryAr: "مجموعة قناة مزدوجة 2×16 غيغابايت مع ملف EXPO.",
     productSpecs: specs([
       ["Capacité", "السعة", "32 Go (2 × 16 Go)"],
@@ -876,7 +876,7 @@ export const products: Product[] = [
   defineProduct({
     slug: "royal-kludge-r75",
     name: "Royal Kludge R75 — Clavier mécanique",
-    nameAr: " royal kludge R75 — لوحة ميكانيكية",
+    nameAr: "Royal Kludge R75 — لوحة ميكانيكية",
     brand: "Royal Kludge",
     categorySlug: "keyboards",
     price: 8900,

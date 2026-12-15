@@ -67,7 +67,7 @@ const fr = {
     "Écrans rapides, cartes graphiques puissantes et périphériques précis : composez le setup qui vous ressemble.",
   gamingCta: "Explorer le gaming",
 
-  whyEyebrow: " Pourquoi MDI",
+  whyEyebrow: "Pourquoi MDI",
   whyTitle: "Le matériel, bien expliqué.",
   whySubtitle:
     "Une approche simple et exigeante du hardware, du choix des composants à la mise en route de votre machine.",
@@ -217,7 +217,7 @@ const fr = {
     "Née de la passion pour l'informatique et le jeu, MDI Informatique accompagne les particuliers dans le choix de leur matériel : composants, configurations complètes et périphériques gaming.",
   aboutMissionTitle: "Notre approche",
   aboutMissionText:
-    "Nous croyons à des choix simples et bien expliqués. Chaque configuration commence par une question : que voulez-vous faire de votre machine ? Le reste découle de votreusage.",
+    "Nous croyons à des choix simples et bien expliqués. Chaque configuration commence par une question : que voulez-vous faire de votre machine ? Le reste découle de votre usage.",
   aboutValues: "Ce qui nous guide",
   aboutValue1Title: "Sélection exigeante",
   aboutValue1Desc: "Du matériel choisi pour sa fiabilité et son rapport qualité/prix.",
